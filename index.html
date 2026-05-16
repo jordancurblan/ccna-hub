@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCNA.GRID — Study Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="grid-bg"></div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-bracket">[</span>CCNA<span class="logo-dot">.</span>GRID<span class="logo-bracket">]</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="home">HOME</button>
+      <button class="nav-btn" data-page="quiz">QUIZ</button>
+      <button class="nav-btn" data-page="flashcards">FLASHCARDS</button>
+      <button class="nav-btn" data-page="progress">PROGRESS</button>
+    </nav>
+    <div class="header-status">
+      <span class="status-dot"></span>
+      <span id="header-score">XP: 0</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-tag">// NETWORK ENGINEER TRAINING SYSTEM</div>
+        <h1 class="hero-title">CCNA<br><span class="hero-accent">STUDY HUB</span></h1>
+        <p class="hero-sub">Master networking fundamentals. Progress through difficulty tiers. Get certified.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('quiz')">START TRAINING</button>
+          <button class="btn-ghost" onclick="showPage('flashcards')">FLASHCARDS</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">// QUESTIONS ANSWERED</div>
+          <div class="stat-val" id="stat-answered">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">// ACCURACY RATE</div>
+          <div class="stat-val" id="stat-accuracy">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">// CURRENT LEVEL</div>
+          <div class="stat-val" id="stat-level">LVL 1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">// BEST STREAK</div>
+          <div class="stat-val" id="stat-streak">0</div>
+        </div>
+      </div>
+
+      <div class="modules-grid">
+        <div class="module-card" onclick="startQuiz('level1')">
+          <div class="module-level">LEVEL 01</div>
+          <div class="module-title">Foundations</div>
+          <div class="module-desc">OSI model, TCP/IP, basic devices, MAC vs IP</div>
+          <div class="module-meta"><span class="module-qs">15 questions</span><span class="module-diff diff-1">BEGINNER</span></div>
+          <div class="module-bar"><div class="module-fill" id="fill-level1"></div></div>
+        </div>
+        <div class="module-card" onclick="startQuiz('level2')">
+          <div class="module-level">LEVEL 02</div>
+          <div class="module-title">Subnetting</div>
+          <div class="module-desc">CIDR, subnet masks, usable hosts, network math</div>
+          <div class="module-meta"><span class="module-qs">15 questions</span><span class="module-diff diff-2">INTERMEDIATE</span></div>
+          <div class="module-bar"><div class="module-fill" id="fill-level2"></div></div>
+        </div>
+        <div class="module-card" onclick="startQuiz('level3')">
+          <div class="module-level">LEVEL 03</div>
+          <div class="module-title">Switching & VLANs</div>
+          <div class="module-desc">STP, trunking, 802.1Q, inter-VLAN routing</div>
+          <div class="module-meta"><span class="module-qs">15 questions</span><span class="module-diff diff-3">ADVANCED</span></div>
+          <div class="module-bar"><div class="module-fill" id="fill-level3"></div></div>
+        </div>
+        <div class="module-card" onclick="startQuiz('level4')">
+          <div class="module-level">LEVEL 04</div>
+          <div class="module-title">Routing Protocols</div>
+          <div class="module-desc">OSPF, EIGRP, BGP basics, routing tables, metrics</div>
+          <div class="module-meta"><span class="module-qs">15 questions</span><span class="module-diff diff-4">EXPERT</span></div>
+          <div class="module-bar"><div class="module-fill" id="fill-level4"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section class="page" id="page-quiz">
+      <div class="quiz-header">
+        <button class="back-btn" onclick="showPage('home')">← BACK</button>
+        <div class="quiz-title-wrap">
+          <div class="quiz-level-tag" id="quiz-level-tag">LEVEL 01</div>
+          <div class="quiz-title-text" id="quiz-title-text">Foundations</div>
+        </div>
+        <div class="quiz-meta-right">
+          <span id="quiz-score-display">Score: 0</span>
+          <span id="quiz-streak-display"></span>
+        </div>
+      </div>
+
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div class="quiz-progress-label" id="quiz-progress-label">Question 1 of 15</div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-q-cat" id="quiz-q-cat">OSI MODEL</div>
+        <div class="quiz-q-text" id="quiz-q-text"></div>
+        <div class="quiz-opts" id="quiz-opts"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+
+      <button class="btn-primary quiz-next" id="quiz-next" onclick="nextQuestion()" style="display:none">NEXT →</button>
+
+      <!-- Results screen -->
+      <div class="quiz-results" id="quiz-results" style="display:none">
+        <div class="results-tag">// TRAINING COMPLETE</div>
+        <div class="results-score" id="results-score"></div>
+        <div class="results-grade" id="results-grade"></div>
+        <div class="results-msg" id="results-msg"></div>
+        <div class="results-actions">
+          <button class="btn-primary" onclick="restartQuiz()">RETRY</button>
+          <button class="btn-ghost" onclick="showPage('home')">HOME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS PAGE -->
+    <section class="page" id="page-flashcards">
+      <div class="fc-header">
+        <button class="back-btn" onclick="showPage('home')">← BACK</button>
+        <div class="fc-title">// FLASHCARDS</div>
+        <div class="fc-counter" id="fc-counter">1 / 20</div>
+      </div>
+
+      <div class="fc-wrap">
+        <button class="fc-arrow" id="fc-prev" onclick="fcNav(-1)">‹</button>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-inner" id="fc-inner">
+            <div class="fc-front">
+              <div class="fc-hint">// TAP TO REVEAL</div>
+              <div class="fc-term" id="fc-term"></div>
+            </div>
+            <div class="fc-back">
+              <div class="fc-hint">// DEFINITION</div>
+              <div class="fc-def" id="fc-def"></div>
+            </div>
+          </div>
+        </div>
+        <button class="fc-arrow" id="fc-next" onclick="fcNav(1)">›</button>
+      </div>
+
+      <div class="fc-actions">
+        <button class="fc-rate fc-rate-no" onclick="fcRate('no')">✗ AGAIN</button>
+        <button class="fc-rate fc-rate-yes" onclick="fcRate('yes')">✓ GOT IT</button>
+      </div>
+      <div class="fc-stats">
+        <span>Known: <span id="fc-known">0</span></span>
+        <span>Learning: <span id="fc-learning">0</span></span>
+      </div>
+    </section>
+
+    <!-- PROGRESS PAGE -->
+    <section class="page" id="page-progress">
+      <div class="prog-header">
+        <button class="back-btn" onclick="showPage('home')">← BACK</button>
+        <div class="prog-title">// PROGRESS REPORT</div>
+      </div>
+      <div class="prog-grid">
+        <div class="prog-card">
+          <div class="prog-card-title">TOTAL XP</div>
+          <div class="prog-card-val" id="prog-xp">0</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-card-title">QUESTIONS ANSWERED</div>
+          <div class="prog-card-val" id="prog-answered">0</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-card-title">CORRECT ANSWERS</div>
+          <div class="prog-card-val" id="prog-correct">0</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-card-title">BEST STREAK</div>
+          <div class="prog-card-val" id="prog-streak">0</div>
+        </div>
+      </div>
+      <div class="prog-levels">
+        <div class="prog-level-title">// LEVEL BREAKDOWN</div>
+        <div class="prog-level-list" id="prog-level-list"></div>
+      </div>
+      <button class="btn-danger" onclick="resetProgress()">RESET ALL PROGRESS</button>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>CCNA.GRID // BUILT FOR JORDAN</span>
+    <span id="footer-time"></span>
+  </footer>
+
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
